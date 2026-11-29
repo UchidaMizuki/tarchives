@@ -14,3 +14,4 @@
 ^docs$
 ^README\.qmd$
 ^AGENTS\.md$
+^codecov\.yml$
