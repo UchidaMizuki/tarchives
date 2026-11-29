@@ -2,7 +2,7 @@ Package: tarchives
 Title: Make Your 'targets' Pipelines into a Package
 Version: 0.3.0
 Authors@R: c(
-    person("Mizuki", "Uchida", , "uchidamizuki@vivaldi.net", role = c("aut", "cre", "cph"),
+    person("Mizuki", "Uchida", , "dev@uchidamizuki.com", role = c("aut", "cre", "cph"),
            comment = c(ORCID = "0009-0003-6534-6942"))
  )
 Description: Runs 'targets' pipelines bundled inside a package and caches

@@ -5,6 +5,13 @@
 * Local: Windows 11, R 4.6.0
 * win-builder: R-devel (2026-11-17 r90926 ucrt)
 
+## Maintainer email
+
+The maintainer's email address has changed from uchidamizuki@vivaldi.net to
+dev@uchidamizuki.com, a dedicated address for package maintenance. The
+maintainer is the same person. A confirmation is being sent from the previous
+address.
+
 ## Reverse dependencies
 
 There are no reverse dependencies on CRAN.

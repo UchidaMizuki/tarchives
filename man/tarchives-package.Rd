@@ -18,11 +18,11 @@ Useful links:
 
 }
 \author{
-\strong{Maintainer}: Mizuki Uchida \email{uchidamizuki@vivaldi.net} (\href{https://orcid.org/0009-0003-6534-6942}{ORCID}) [copyright holder]
+\strong{Maintainer}: Mizuki Uchida \email{dev@uchidamizuki.com} (\href{https://orcid.org/0009-0003-6534-6942}{ORCID}) [copyright holder]
 
 Authors:
 \itemize{
-  \item Mizuki Uchida \email{uchidamizuki@vivaldi.net} (\href{https://orcid.org/0009-0003-6534-6942}{ORCID}) [copyright holder]
+  \item Mizuki Uchida \email{dev@uchidamizuki.com} (\href{https://orcid.org/0009-0003-6534-6942}{ORCID}) [copyright holder]
 }
 
 }
