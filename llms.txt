@@ -220,6 +220,11 @@ tarchives versions of the main targets functions.
 - [`tar_target_archive()`](https://uchidamizuki.com/tarchives/reference/tar_target_archive.md)
   [`tar_target_archive_raw()`](https://uchidamizuki.com/tarchives/reference/tar_target_archive.md)
   : Declare a target to read an archive
+
+## Write archived pipelines
+
+Helpers for the targets of an archived pipeline.
+
 - [`tar_download_file()`](https://uchidamizuki.com/tarchives/reference/tar_download_file.md)
   **\[experimental\]** : Download files into the store of the running
   pipeline
