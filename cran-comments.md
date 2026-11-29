@@ -1,9 +1,20 @@
 ## R CMD check results
 
-0 errors | 0 warnings | 0 notes
+0 errors | 0 warnings | 1 note
 
 * Local: Windows 11, R 4.6.0
 * win-builder: R-devel (2026-11-17 r90926 ucrt)
+* GitHub Actions: macOS, Windows (R release), and Ubuntu (R devel, release,
+  oldrel-1)
+
+The NOTE is the maintainer email change, explained below:
+
+```
+New maintainer:
+  Mizuki Uchida <dev@uchidamizuki.com>
+Old maintainer(s):
+  Mizuki Uchida <uchidamizuki@vivaldi.net>
+```
 
 ## Maintainer email
 
