@@ -8,11 +8,7 @@
 #'
 #' @param pipeline,name A scalar character of the pipeline or target name to
 #' check.
-#' @param package A scalar character of the package name.
-#' @param envir An environment used to resolve `package`, so that a package
-#' currently loaded with `pkgload::load_all()` (e.g. during interactive
-#' package development) is resolved to its source directory instead of its
-#' installed one. Defaults to the calling environment.
+#' @inheritParams tar_archive_script
 #' @param arg_nm,error_call Passed to [rlang::arg_match0()] to attribute the
 #' error to the correct argument and call.
 #'

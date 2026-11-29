@@ -1,17 +1,17 @@
 ## R CMD check results
 
-0 errors | 0 warnings | 1 note
+0 errors | 0 warnings | 0 notes
 
-* The note is "New submission", because the package was archived (see below) and
-  is being resubmitted.
+* Local: Windows 11, R 4.6.0
+* win-builder: R-devel (2026-11-17 r90926 ucrt)
 
-## Resubmission
+## Maintainer email
 
-This package was archived on 2026-03-03 because its tests left files in the
-user cache directory (`~/.cache/R/tarchives`, from
-`tools::R_user_dir("tarchives", "cache")`) during `R CMD check`, and this was
-not corrected in time.
+The maintainer's email address has changed from uchidamizuki@vivaldi.net to
+dev@uchidamizuki.com, a dedicated address for package maintenance. The
+maintainer is the same person. A confirmation is being sent from the previous
+address.
 
-The tests now redirect the cache to a temporary directory (via the
-`R_USER_CACHE_DIR` environment variable) for the duration of the test run, so
-`R CMD check` no longer leaves any files behind.
+## Reverse dependencies
+
+There are no reverse dependencies on CRAN.

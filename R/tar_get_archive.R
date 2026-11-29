@@ -6,14 +6,9 @@
 #' unless it has already been confirmed up to date for the installed version
 #' of `package` earlier in the same R session, then reads it.
 #'
-#' @param package A scalar character of the package name.
-#' @param pipeline A scalar character of the pipeline name.
+#' @inheritParams tar_archive_script
 #' @inheritParams targets::tar_read
 #' @inheritParams targets::tar_make
-#' @param envir An environment used to resolve `package`, so that a package
-#' currently loaded with `pkgload::load_all()` (e.g. during interactive
-#' package development) is resolved to its source directory instead of its
-#' installed one. Defaults to the calling environment.
 #'
 #' @inherit targets::tar_read return
 #'

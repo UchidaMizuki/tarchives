@@ -1,12 +1,11 @@
 #' Declare a target to read an archive
 #'
-#' @param package A scalar character of the package name.
-#' @param pipeline A scalar character of the pipeline name.
 #' @param name_archive Symbol, name of the archived target. If `NULL`, the
 #' name of the target is used. By default, `NULL`.
 #' @param ... Arguments to pass to [tar_make_archive()] or
 #' [tar_read_archive_raw()].
 #' @inheritParams targets::tar_target
+#' @inheritParams tar_archive_script
 #'
 #' @inherit targets::tar_target return
 #'

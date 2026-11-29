@@ -3,9 +3,8 @@
 #' tarchives version of [targets::tar_manifest()]. Returns a data frame of the
 #' targets defined in an archived pipeline's target script file.
 #'
-#' @param package A scalar character of the package name.
-#' @param pipeline A scalar character of the pipeline name.
 #' @inheritParams targets::tar_manifest
+#' @inheritParams tar_archive_script
 #'
 #' @inherit targets::tar_manifest return
 #'

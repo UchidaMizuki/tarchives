@@ -3,9 +3,8 @@
 #' tarchives version of [targets::tar_load()]. Reads one or more targets from
 #' an archived pipeline's store and assigns them into an environment.
 #'
-#' @param package A scalar character of the package name.
-#' @param pipeline A scalar character of the pipeline name.
 #' @inheritParams targets::tar_load
+#' @inheritParams tar_archive_script
 #'
 #' @inherit targets::tar_load return
 #'
@@ -35,12 +34,11 @@ tar_load_archive <- function(
 ) {
   check_string(package, allow_empty = FALSE)
   check_string(pipeline, allow_empty = FALSE)
-  store <- tar_archive_store(
+  store <- archive_store_built(
     package = package,
     pipeline = pipeline,
     store = store
   )
-  check_archive_store_exists(store, package = package, pipeline = pipeline)
   meta <- meta %||%
     targets::tar_meta(
       store = store

@@ -3,9 +3,8 @@
 #' tarchives version of [targets::tar_meta()]. Returns the metadata of an
 #' archived pipeline's store.
 #'
-#' @param package A scalar character of the package name.
-#' @param pipeline A scalar character of the pipeline name.
 #' @inheritParams targets::tar_meta
+#' @inheritParams tar_archive_script
 #'
 #' @inherit targets::tar_meta return
 #'
@@ -32,12 +31,11 @@ tar_meta_archive <- function(
 ) {
   check_string(package, allow_empty = FALSE)
   check_string(pipeline, allow_empty = FALSE)
-  store <- tar_archive_store(
+  store <- archive_store_built(
     package = package,
     pipeline = pipeline,
     store = store
   )
-  check_archive_store_exists(store, package = package, pipeline = pipeline)
   targets::tar_meta(
     names = {{ names }},
     fields = {{ fields }},

@@ -4,9 +4,8 @@
 #' store of an archived pipeline from the R user cache directory
 #' (`tools::R_user_dir("tarchives", "cache")`).
 #'
-#' @param package A scalar character of the package name.
-#' @param pipeline A scalar character of the pipeline name.
 #' @inheritParams targets::tar_destroy
+#' @inheritParams tar_archive_script
 #'
 #' @inherit targets::tar_destroy return
 #'

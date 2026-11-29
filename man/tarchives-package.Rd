@@ -12,17 +12,17 @@ Runs 'targets' pipelines bundled inside a package and caches the results in the 
 Useful links:
 \itemize{
   \item \url{https://github.com/UchidaMizuki/tarchives}
-  \item \url{https://uchidamizuki.github.io/tarchives/}
+  \item \url{https://uchidamizuki.com/tarchives/}
   \item Report bugs at \url{https://github.com/UchidaMizuki/tarchives/issues}
 }
 
 }
 \author{
-\strong{Maintainer}: Mizuki Uchida \email{uchidamizuki@vivaldi.net} (\href{https://orcid.org/0009-0003-6534-6942}{ORCID}) [copyright holder]
+\strong{Maintainer}: Mizuki Uchida \email{dev@uchidamizuki.com} (\href{https://orcid.org/0009-0003-6534-6942}{ORCID}) [copyright holder]
 
 Authors:
 \itemize{
-  \item Mizuki Uchida \email{uchidamizuki@vivaldi.net} (\href{https://orcid.org/0009-0003-6534-6942}{ORCID}) [copyright holder]
+  \item Mizuki Uchida \email{dev@uchidamizuki.com} (\href{https://orcid.org/0009-0003-6534-6942}{ORCID}) [copyright holder]
 }
 
 }

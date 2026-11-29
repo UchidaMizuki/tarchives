@@ -1,8 +1,8 @@
 Package: tarchives
 Title: Make Your 'targets' Pipelines into a Package
-Version: 0.2.0.9000
+Version: 0.3.0
 Authors@R: c(
-    person("Mizuki", "Uchida", , "uchidamizuki@vivaldi.net", role = c("aut", "cre", "cph"),
+    person("Mizuki", "Uchida", , "dev@uchidamizuki.com", role = c("aut", "cre", "cph"),
            comment = c(ORCID = "0009-0003-6534-6942"))
  )
 Description: Runs 'targets' pipelines bundled inside a package and caches
@@ -14,6 +14,7 @@ Encoding: UTF-8
 Imports:
     callr,
     cli,
+    curl,
     filelock,
     fs,
     lifecycle,
@@ -21,12 +22,13 @@ Imports:
     targets,
     withr
 Suggests: 
-    testthat (>= 3.0.0)
+    testthat (>= 3.0.0),
+    webfakes
 Config/testthat/edition: 3
 Depends: 
     R (>= 4.0.0)
 Roxygen: list(markdown = TRUE)
 URL: https://github.com/UchidaMizuki/tarchives,
-    https://uchidamizuki.github.io/tarchives/
+    https://uchidamizuki.com/tarchives/
 BugReports: https://github.com/UchidaMizuki/tarchives/issues
 Config/roxygen2/version: 8.0.0

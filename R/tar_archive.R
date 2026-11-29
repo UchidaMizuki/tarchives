@@ -73,15 +73,7 @@ eval_system_file <- function(..., package, envir) {
 archive_system_file <- function(..., package, envir, call = caller_env()) {
   path <- eval_system_file("tarchives", ..., package = package, envir = envir)
   if (!nzchar(path)) {
-    if (!nzchar(eval_system_file(package = package, envir = envir))) {
-      cli::cli_abort(
-        c(
-          "Can't find package {.pkg {package}}.",
-          i = "Is it installed?"
-        ),
-        call = call
-      )
-    }
+    check_archive_package(package, envir = envir, call = call)
     file <- file.path(...)
     cli::cli_abort(
       "Can't find {.file {file}} in the {.path inst/tarchives} directory of \\
@@ -90,6 +82,19 @@ archive_system_file <- function(..., package, envir, call = caller_env()) {
     )
   }
   path
+}
+
+check_archive_package <- function(package, envir, call = caller_env()) {
+  if (!nzchar(eval_system_file(package = package, envir = envir))) {
+    cli::cli_abort(
+      c(
+        "Can't find package {.pkg {package}}.",
+        i = "Is it installed?"
+      ),
+      call = call
+    )
+  }
+  invisible(package)
 }
 
 #' Path to the archived target script file
@@ -126,9 +131,8 @@ tar_archive_script <- function(
 
 #' Path to the archived target store directory
 #'
-#' @param package A scalar character of the package name.
-#' @param pipeline A scalar character of the pipeline name.
 #' @inheritParams targets::tar_make
+#' @inheritParams tar_archive_script
 #'
 #' @return A scalar character of the path to the archived target store
 #' directory.
@@ -155,33 +159,33 @@ tar_archive_store <- function(
   )
 }
 
-# Abort with an actionable message when an archived store has not been built
-# yet, rather than letting `targets` fail with a less obvious error.
-check_archive_store_exists <- function(
-  store,
-  package,
-  pipeline,
-  call = caller_env()
-) {
+# Path to the store of an archived pipeline that only needs to be read,
+# erroring with an actionable message when it has not been built yet, rather
+# than letting `targets` fail with a less obvious error.
+archive_store_built <- function(package, pipeline, store, call = caller_env()) {
+  store <- tar_archive_store(
+    package = package,
+    pipeline = pipeline,
+    store = store
+  )
   if (!fs::dir_exists(store)) {
     cli::cli_abort(
       c(
-        "Can't find the archived store for pipeline {.val {pipeline}} of \\
+        "Can't find the archived store for pipeline {.val {pipeline}} of \
         package {.pkg {package}}.",
         i = "Have you run {.code tar_make_archive()} for this pipeline yet?"
       ),
       call = call
     )
   }
-  invisible(store)
+  store
 }
 
 #' Function factory for archived targets
 #'
 #' @param f A function of targets package.
-#' @param package A scalar character of the package name.
-#' @param pipeline A scalar character of the pipeline name.
 #' @inheritParams targets::tar_make
+#' @inheritParams tar_archive_script
 #'
 #' @return A function.
 #'

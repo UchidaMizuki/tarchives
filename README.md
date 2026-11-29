@@ -33,6 +33,8 @@ following functions:
   function
 - `tar_read_archive()`: tarchives version of `targets::tar_read()`
   function
+- `tar_get_archive()`: Build an archived pipeline if needed and read a
+  target in one call
 - `tar_load_archive()`: tarchives version of `targets::tar_load()`
   function
 - `tar_target_archive()`: tarchives version of `targets::tar_target()`
@@ -43,6 +45,8 @@ following functions:
   `targets::tar_manifest()` function
 - `tar_destroy_archive()`: tarchives version of `targets::tar_destroy()`
   function
+- `tar_download_file()`: Download source files into the store of the
+  running pipeline
 
 ## Installation
 
@@ -142,6 +146,34 @@ list(
     model,
     package = "tarchives",
     pipeline = "example-model"
+  )
+)
+```
+
+### Download source files
+
+Pipelines often start by downloading their source files. Because
+`tar_make_archive()` runs a pipeline from its directory inside the
+installed package, a relative path such as `"_targets/user/table.xlsx"`
+would write into the package library. Use `tar_download_file()` in the
+command of a file target instead, which downloads into the store of the
+running pipeline:
+
+``` r
+library(targets)
+
+list(
+  tar_target(
+    file_table,
+    tarchives::tar_download_file(
+      url = "https://example.org/table.xlsx",
+      file = "table.xlsx"
+    ),
+    format = "file"
+  ),
+  tar_target(
+    table,
+    readxl::read_excel(file_table)
   )
 )
 ```
