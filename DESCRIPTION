@@ -14,6 +14,7 @@ Encoding: UTF-8
 Imports:
     callr,
     cli,
+    curl,
     filelock,
     fs,
     lifecycle,
@@ -21,7 +22,8 @@ Imports:
     targets,
     withr
 Suggests: 
-    testthat (>= 3.0.0)
+    testthat (>= 3.0.0),
+    webfakes
 Config/testthat/edition: 3
 Depends: 
     R (>= 4.0.0)
