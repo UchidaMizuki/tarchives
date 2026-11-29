@@ -11,16 +11,16 @@ Useful links:
 
 - <https://github.com/UchidaMizuki/tarchives>
 
-- <https://uchidamizuki.github.io/tarchives/>
+- <https://uchidamizuki.com/tarchives/>
 
 - Report bugs at <https://github.com/UchidaMizuki/tarchives/issues>
 
 ## Author
 
-**Maintainer**: Mizuki Uchida <uchidamizuki@vivaldi.net>
+**Maintainer**: Mizuki Uchida <dev@uchidamizuki.com>
 ([ORCID](https://orcid.org/0009-0003-6534-6942)) \[copyright holder\]
 
 Authors:
 
-- Mizuki Uchida <uchidamizuki@vivaldi.net>
+- Mizuki Uchida <dev@uchidamizuki.com>
   ([ORCID](https://orcid.org/0009-0003-6534-6942)) \[copyright holder\]

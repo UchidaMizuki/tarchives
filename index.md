@@ -11,36 +11,40 @@ data as versions are updated.
 This package is a wrapper for the targets package and contains the
 following functions:
 
-- [`tar_archive()`](https://uchidamizuki.github.io/tarchives/reference/tar_archive.md):
+- [`tar_archive()`](https://uchidamizuki.com/tarchives/reference/tar_archive.md):
   Convert the targets function to tarchives version
-- [`tar_make_archive()`](https://uchidamizuki.github.io/tarchives/reference/tar_make_archive.md):
+- [`tar_make_archive()`](https://uchidamizuki.com/tarchives/reference/tar_make_archive.md):
   tarchives version of
   [`targets::tar_make()`](https://docs.ropensci.org/targets/reference/tar_make.html)
   function
-- [`tar_read_archive()`](https://uchidamizuki.github.io/tarchives/reference/tar_read_archive.md):
+- [`tar_read_archive()`](https://uchidamizuki.com/tarchives/reference/tar_read_archive.md):
   tarchives version of
   [`targets::tar_read()`](https://docs.ropensci.org/targets/reference/tar_read.html)
   function
-- [`tar_load_archive()`](https://uchidamizuki.github.io/tarchives/reference/tar_load_archive.md):
+- [`tar_get_archive()`](https://uchidamizuki.com/tarchives/reference/tar_get_archive.md):
+  Build an archived pipeline if needed and read a target in one call
+- [`tar_load_archive()`](https://uchidamizuki.com/tarchives/reference/tar_load_archive.md):
   tarchives version of
   [`targets::tar_load()`](https://docs.ropensci.org/targets/reference/tar_load.html)
   function
-- [`tar_target_archive()`](https://uchidamizuki.github.io/tarchives/reference/tar_target_archive.md):
+- [`tar_target_archive()`](https://uchidamizuki.com/tarchives/reference/tar_target_archive.md):
   tarchives version of
   [`targets::tar_target()`](https://docs.ropensci.org/targets/reference/tar_target.html)
   function
-- [`tar_meta_archive()`](https://uchidamizuki.github.io/tarchives/reference/tar_meta_archive.md):
+- [`tar_meta_archive()`](https://uchidamizuki.com/tarchives/reference/tar_meta_archive.md):
   tarchives version of
   [`targets::tar_meta()`](https://docs.ropensci.org/targets/reference/tar_meta.html)
   function
-- [`tar_manifest_archive()`](https://uchidamizuki.github.io/tarchives/reference/tar_manifest_archive.md):
+- [`tar_manifest_archive()`](https://uchidamizuki.com/tarchives/reference/tar_manifest_archive.md):
   tarchives version of
   [`targets::tar_manifest()`](https://docs.ropensci.org/targets/reference/tar_manifest.html)
   function
-- [`tar_destroy_archive()`](https://uchidamizuki.github.io/tarchives/reference/tar_destroy_archive.md):
+- [`tar_destroy_archive()`](https://uchidamizuki.com/tarchives/reference/tar_destroy_archive.md):
   tarchives version of
   [`targets::tar_destroy()`](https://docs.ropensci.org/targets/reference/tar_destroy.html)
   function
+- [`tar_download_file()`](https://uchidamizuki.com/tarchives/reference/tar_download_file.md):
+  Download source files into the store of the running pipeline
 
 ## Installation
 
@@ -106,7 +110,7 @@ tar_make_archive(
 ```
 
 Then you can read the results using the
-[`tar_read_archive()`](https://uchidamizuki.github.io/tarchives/reference/tar_read_archive.md)
+[`tar_read_archive()`](https://uchidamizuki.com/tarchives/reference/tar_read_archive.md)
 function:
 
 ``` r
@@ -131,7 +135,7 @@ tar_read_archive(
 ### Declare a target from another pipeline
 
 You can also declare a target from another pipeline using the
-[`tar_target_archive()`](https://uchidamizuki.github.io/tarchives/reference/tar_target_archive.md)
+[`tar_target_archive()`](https://uchidamizuki.com/tarchives/reference/tar_target_archive.md)
 function. For example, if you want to declare the `data` and `model`
 targets from the `example-model` pipeline in your `_targets.R` file, you
 can do it as follows:
@@ -152,6 +156,37 @@ list(
     model,
     package = "tarchives",
     pipeline = "example-model"
+  )
+)
+```
+
+### Download source files
+
+Pipelines often start by downloading their source files. Because
+[`tar_make_archive()`](https://uchidamizuki.com/tarchives/reference/tar_make_archive.md)
+runs a pipeline from its directory inside the installed package, a
+relative path such as `"_targets/user/table.xlsx"` would write into the
+package library. Use
+[`tar_download_file()`](https://uchidamizuki.com/tarchives/reference/tar_download_file.md)
+in the command of a file target instead, which downloads into the store
+of the running pipeline:
+
+``` r
+
+library(targets)
+
+list(
+  tar_target(
+    file_table,
+    tarchives::tar_download_file(
+      url = "https://example.org/table.xlsx",
+      file = "table.xlsx"
+    ),
+    format = "file"
+  ),
+  tar_target(
+    table,
+    readxl::read_excel(file_table)
   )
 )
 ```

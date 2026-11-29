@@ -155,9 +155,9 @@ paths to the custom files and directories if `format = "file"` was set.
 ## Details
 
 Combines
-[`tar_make_archive()`](https://uchidamizuki.github.io/tarchives/reference/tar_make_archive.md)
+[`tar_make_archive()`](https://uchidamizuki.com/tarchives/reference/tar_make_archive.md)
 and
-[`tar_read_archive_raw()`](https://uchidamizuki.github.io/tarchives/reference/tar_read_archive.md):
+[`tar_read_archive_raw()`](https://uchidamizuki.com/tarchives/reference/tar_read_archive.md):
 builds `name` unless it has already been confirmed up to date for the
 installed version of `package` earlier in the same R session, then reads
 it.
@@ -166,16 +166,16 @@ it.
 whereas `tar_get_archive_raw()` takes it as a character string.
 
 Unlike
-[`tar_read_archive()`](https://uchidamizuki.github.io/tarchives/reference/tar_read_archive.md)
+[`tar_read_archive()`](https://uchidamizuki.com/tarchives/reference/tar_read_archive.md)
 – which, mirroring
 [`targets::tar_read()`](https://docs.ropensci.org/targets/reference/tar_read.html),
 only ever reads and errors if the store doesn't exist yet –
 `tar_get_archive()` is for callers that just want the current data
 without separately calling
-[`tar_make_archive()`](https://uchidamizuki.github.io/tarchives/reference/tar_make_archive.md)
+[`tar_make_archive()`](https://uchidamizuki.com/tarchives/reference/tar_make_archive.md)
 themselves first. The build (when needed) runs in a `callr` subprocess
 by default, same as
-[`tar_make_archive()`](https://uchidamizuki.github.io/tarchives/reference/tar_make_archive.md)
+[`tar_make_archive()`](https://uchidamizuki.com/tarchives/reference/tar_make_archive.md)
 itself, so a crash or state leak (loaded packages, changed
 [`options()`](https://rdrr.io/r/base/options.html)) during the build
 can't take down the caller's own R session. This only runs at most once

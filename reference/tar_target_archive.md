@@ -107,9 +107,9 @@ tar_target_archive_raw(
 - ...:
 
   Arguments to pass to
-  [`tar_make_archive()`](https://uchidamizuki.github.io/tarchives/reference/tar_make_archive.md)
+  [`tar_make_archive()`](https://uchidamizuki.com/tarchives/reference/tar_make_archive.md)
   or
-  [`tar_read_archive_raw()`](https://uchidamizuki.github.io/tarchives/reference/tar_read_archive.md).
+  [`tar_read_archive_raw()`](https://uchidamizuki.com/tarchives/reference/tar_read_archive.md).
 
 - pattern:
 
@@ -424,7 +424,7 @@ tar_target_archive(
 #>             names = "model")
 #>         tarchives::tar_read_archive_raw(name = "model", package = "tarchives", 
 #>             pipeline = "example-model")
-#>     }0.2.0.9000 
+#>     }0.3.0 
 #>   format: rds 
 #>   repository: local 
 #>   iteration method: vector 

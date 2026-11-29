@@ -3,9 +3,9 @@
 Returns the names of the pipelines bundled in a package's
 `inst/tarchives` directory. Use it to discover which pipelines are
 available before running them with
-[`tar_make_archive()`](https://uchidamizuki.github.io/tarchives/reference/tar_make_archive.md)
+[`tar_make_archive()`](https://uchidamizuki.com/tarchives/reference/tar_make_archive.md)
 or inspecting their targets with
-[`tar_manifest_archive()`](https://uchidamizuki.github.io/tarchives/reference/tar_manifest_archive.md).
+[`tar_manifest_archive()`](https://uchidamizuki.com/tarchives/reference/tar_manifest_archive.md).
 
 ## Usage
 
@@ -53,7 +53,7 @@ shared `R/` helper directory is not included.
 
 ## See also
 
-[`tar_manifest_archive()`](https://uchidamizuki.github.io/tarchives/reference/tar_manifest_archive.md)
+[`tar_manifest_archive()`](https://uchidamizuki.com/tarchives/reference/tar_manifest_archive.md)
 to list the targets within a pipeline.
 
 ## Examples

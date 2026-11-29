@@ -1,9 +1,9 @@
 # Check a pipeline or target name
 
 Validates `pipeline` against the pipelines bundled in `package` (see
-[`tar_archive_pipelines()`](https://uchidamizuki.github.io/tarchives/reference/tar_archive_pipelines.md)),
+[`tar_archive_pipelines()`](https://uchidamizuki.com/tarchives/reference/tar_archive_pipelines.md)),
 or `name` against the targets defined in a pipeline (see
-[`tar_manifest_archive()`](https://uchidamizuki.github.io/tarchives/reference/tar_manifest_archive.md)).
+[`tar_manifest_archive()`](https://uchidamizuki.com/tarchives/reference/tar_manifest_archive.md)).
 Errors with a "did you mean" suggestion when the value doesn't match, so
 callers don't have to reimplement this check themselves.
 
@@ -72,9 +72,9 @@ are read, so the cost doesn't grow with the nesting depth.
 
 ## See also
 
-[`tar_archive_pipelines()`](https://uchidamizuki.github.io/tarchives/reference/tar_archive_pipelines.md)
+[`tar_archive_pipelines()`](https://uchidamizuki.com/tarchives/reference/tar_archive_pipelines.md)
 to list the pipelines in a package, and
-[`tar_manifest_archive()`](https://uchidamizuki.github.io/tarchives/reference/tar_manifest_archive.md)
+[`tar_manifest_archive()`](https://uchidamizuki.com/tarchives/reference/tar_manifest_archive.md)
 to list the targets within a pipeline.
 
 ## Examples

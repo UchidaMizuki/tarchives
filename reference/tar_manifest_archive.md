@@ -177,7 +177,7 @@ influence from parallel computing or priorities).
 
 ## See also
 
-[`tar_archive_pipelines()`](https://uchidamizuki.github.io/tarchives/reference/tar_archive_pipelines.md)
+[`tar_archive_pipelines()`](https://uchidamizuki.com/tarchives/reference/tar_archive_pipelines.md)
 to list the pipelines in a package.
 
 ## Examples
