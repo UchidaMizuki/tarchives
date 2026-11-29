@@ -17,6 +17,7 @@ reference:
   - tar_load_archive
   - tar_source_archive
   - tar_target_archive
+  - tar_download_file
 - title: Inspect and manage storage
   desc: Discover and inspect archived pipelines and clear their cached stores.
   contents:
