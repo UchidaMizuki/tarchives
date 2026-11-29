@@ -17,6 +17,9 @@ reference:
   - tar_load_archive
   - tar_source_archive
   - tar_target_archive
+- title: Write archived pipelines
+  desc: Helpers for the targets of an archived pipeline.
+  contents:
   - tar_download_file
 - title: Inspect and manage storage
   desc: Discover and inspect archived pipelines and clear their cached stores.
