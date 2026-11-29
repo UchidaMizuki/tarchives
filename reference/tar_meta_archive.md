@@ -153,8 +153,8 @@ withr::with_envvar(
 #>   name  type  data  command depend    seed path  time                size  bytes
 #>   <chr> <chr> <chr> <chr>   <chr>    <int> <lis> <dttm>              <chr> <dbl>
 #> 1 drop… func… 3bda… NA      NA     NA      <chr> NA                  NA       NA
-#> 2 data  stem  41c1… ccd552… 3c845…  3.36e7 <chr> 2026-11-29 14:55:32 s106…  1066
-#> 3 model stem  5f09… c7c922… d3317…  8.09e8 <chr> 2026-11-29 14:55:32 s397…  3975
+#> 2 data  stem  41c1… ccd552… 3c845…  3.36e7 <chr> 2026-11-29 14:58:23 s106…  1066
+#> 3 model stem  12d8… c7c922… d3317…  8.09e8 <chr> 2026-11-29 14:58:23 s397…  3976
 #> # ℹ 8 more variables: format <chr>, repository <chr>, iteration <chr>,
 #> #   parent <chr>, children <list>, seconds <dbl>, warnings <chr>, error <chr>
 # }
