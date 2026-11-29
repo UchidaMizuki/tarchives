@@ -1,7 +1,7 @@
 #' Run archived R scripts
 #'
-#' @param package A scalar character of the package name.
 #' @inheritParams targets::tar_source
+#' @inheritParams tar_archive_script
 #'
 #' @inherit targets::tar_source return
 #'

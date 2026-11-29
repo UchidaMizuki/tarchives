@@ -1,10 +1,9 @@
 #' Run an archived pipeline of targets
 #'
-#' @param package A scalar character of the package name.
-#' @param pipeline A scalar character of the pipeline name.
 #' @param reporter A scalar character of the reporter type. By default,
 #' `"silent"`. See [targets::tar_make()] for more options.
 #' @inheritParams targets::tar_make
+#' @inheritParams tar_archive_script
 #'
 #' @inherit targets::tar_make return
 #'

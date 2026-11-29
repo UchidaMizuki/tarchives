@@ -1,8 +1,7 @@
 #' Read a target's value from archive storage
 #'
-#' @param package A scalar character of the package name.
-#' @param pipeline A scalar character of the pipeline name.
 #' @inheritParams targets::tar_read
+#' @inheritParams tar_archive_script
 #'
 #' @inherit targets::tar_read return
 #'
@@ -55,12 +54,11 @@ tar_read_archive_raw <- function(
   check_string(name, allow_empty = FALSE)
   check_string(package, allow_empty = FALSE)
   check_string(pipeline, allow_empty = FALSE)
-  store <- tar_archive_store(
+  store <- archive_store_built(
     package = package,
     pipeline = pipeline,
     store = store
   )
-  check_archive_store_exists(store, package = package, pipeline = pipeline)
   meta <- meta %||%
     targets::tar_meta(
       store = store

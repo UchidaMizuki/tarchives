@@ -5,11 +5,7 @@
 #' available before running them with [tar_make_archive()] or inspecting their
 #' targets with [tar_manifest_archive()].
 #'
-#' @param package A scalar character of the package name.
-#' @param envir An environment used to resolve `package`, so that a package
-#' currently loaded with `pkgload::load_all()` (e.g. during interactive
-#' package development) is resolved to its source directory instead of its
-#' installed one. Defaults to the calling environment.
+#' @inheritParams tar_archive_script
 #' @inheritParams targets::tar_make
 #'
 #' @return A character vector of pipeline names. A pipeline is a directory in
@@ -29,12 +25,7 @@ tar_archive_pipelines <- function(
 ) {
   check_string(package, allow_empty = FALSE)
   check_string(script, allow_empty = FALSE)
-  if (!nzchar(eval_system_file(package = package, envir = envir))) {
-    cli::cli_abort(c(
-      "Can't find package {.pkg {package}}.",
-      i = "Is it installed?"
-    ))
-  }
+  check_archive_package(package, envir = envir)
   root <- eval_system_file("tarchives", package = package, envir = envir)
   if (!nzchar(root)) {
     return(character())
