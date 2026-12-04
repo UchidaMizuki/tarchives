@@ -340,10 +340,14 @@ strings.
 The archive is built (if outdated) and read when the target runs, not when
 the target script is sourced, so inspecting the pipeline with
 \code{\link[targets:tar_manifest]{targets::tar_manifest()}} or \code{\link[targets:tar_visnetwork]{targets::tar_visnetwork()}} does not trigger a
-build. The target tracks the installed version of \code{package}, so it reruns
-and refreshes the data when a new version of the package providing the
-archive is installed, and is skipped otherwise. Downstream targets still
-only rebuild when the value actually changes.
+build. The target tracks the installed versions of \code{package} and of the
+packages it declares (\code{Depends}, \code{Imports}, \code{LinkingTo}, and \code{Suggests}, as
+packages needed only for building an archive are often suggested): their
+version, and the commit and build time they were installed from. It reruns
+and refreshes the data when any of them is updated, e.g. a package the
+archived pipeline builds with, even without a version bump, and is skipped
+otherwise. Downstream targets still only rebuild when the value actually
+changes.
 }
 \examples{
 tar_target_archive(

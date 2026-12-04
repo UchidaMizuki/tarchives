@@ -1,3 +1,7 @@
+# tarchives (development version)
+
+* `tar_target_archive()` and `tar_target_archive_raw()` now also track the installed packages declared by the package providing the archive (`Depends`, `Imports`, `LinkingTo`, and `Suggests`), by their version, commit, and build time. The target reruns when a package the archived pipeline builds with is updated, even without a version bump of either package, instead of reading the archive built with the old one.
+
 # tarchives 0.3.0
 
 * `tar_check_archive_pipeline()` and `tar_check_archive_name()` validate a pipeline or target name against the ones available in a package, erroring with a "did you mean" suggestion when the value doesn't match.

@@ -111,3 +111,37 @@ targets::tar_test("tar_target_archive() is up to date when nothing changes", {
   # up to date rather than rerunning on every `tar_make()`.
   expect_equal(targets::tar_outdated(), character(0))
 })
+
+targets::tar_test("tar_target_archive() reruns when a package it declares is updated", {
+  writeLines(
+    c(
+      "library(targets)",
+      "list(",
+      "  tarchives::tar_target_archive(",
+      "    model,",
+      "    package = 'tarchives',",
+      "    pipeline = 'example-model'",
+      "  )",
+      ")"
+    ),
+    "_targets.R"
+  )
+  targets::tar_make(reporter = "silent")
+  local_mocked_bindings(
+    archive_package_versions = \(package) "targets 9.9.9"
+  )
+
+  expect_equal(targets::tar_outdated(callr_function = NULL), "model")
+})
+
+test_that("archive_package_versions() covers the package and the installed packages it declares", {
+  versions <- strsplit(archive_package_versions("tarchives"), "\n")[[1]]
+  packages <- sub(" .*", "", versions)
+
+  expect_in(c("tarchives", "targets", "rlang"), packages)
+  expect_all_true(nzchar(vapply(
+    packages,
+    \(package) system.file(package = package),
+    character(1)
+  )))
+})

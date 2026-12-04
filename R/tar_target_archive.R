@@ -82,10 +82,14 @@ tar_target_archive <- function(
 #' The archive is built (if outdated) and read when the target runs, not when
 #' the target script is sourced, so inspecting the pipeline with
 #' [targets::tar_manifest()] or [targets::tar_visnetwork()] does not trigger a
-#' build. The target tracks the installed version of `package`, so it reruns
-#' and refreshes the data when a new version of the package providing the
-#' archive is installed, and is skipped otherwise. Downstream targets still
-#' only rebuild when the value actually changes.
+#' build. The target tracks the installed versions of `package` and of the
+#' packages it declares (`Depends`, `Imports`, `LinkingTo`, and `Suggests`, as
+#' packages needed only for building an archive are often suggested): their
+#' version, and the commit and build time they were installed from. It reruns
+#' and refreshes the data when any of them is updated, e.g. a package the
+#' archived pipeline builds with, even without a version bump, and is skipped
+#' otherwise. Downstream targets still only rebuild when the value actually
+#' changes.
 #'
 #' @export
 tar_target_archive_raw <- function(
@@ -142,16 +146,16 @@ tar_target_archive_raw <- function(
     )
   )
 
-  # Fold the installed package version into the string that `targets` hashes
-  # for up-to-dateness (the `string` argument is the mechanism `targets`
-  # provides for this). The target then reruns -- rebuilding and rereading the
-  # data -- when a new version of the package providing the archive is
-  # installed, matching the "update the data as versions are updated" model,
-  # and is skipped otherwise.
+  # Fold the installed versions of the package providing the archive and of
+  # the packages it declares into the string that `targets` hashes for
+  # up-to-dateness (the `string` argument is the mechanism `targets` provides
+  # for this). The target then reruns -- rebuilding and rereading the data --
+  # when any of them is updated, including a package the archived pipeline
+  # builds with (e.g. one it imports), and is skipped otherwise.
   string <- string %||%
     paste0(
       paste(deparse(command), collapse = "\n"),
-      utils::packageVersion(package)
+      archive_package_versions(package)
     )
   targets::tar_target_raw(
     name = name,
@@ -175,4 +179,35 @@ tar_target_archive_raw <- function(
     cue = cue,
     description = description
   )
+}
+
+# The installed versions of `package` and of the packages it declares, for
+# `tar_target_archive_raw()` to track. Packages that aren't installed (e.g.
+# suggested ones) are left out.
+archive_package_versions <- function(package) {
+  description <- utils::packageDescription(package)
+  fields <- c("Depends", "Imports", "LinkingTo", "Suggests")
+  dependencies <- unlist(description[intersect(fields, names(description))])
+  dependencies <- trimws(sub("\\(.*", "", unlist(strsplit(dependencies, ","))))
+  packages <- sort(unique(c(package, setdiff(dependencies, c("", "R")))))
+  packages <- packages[vapply(
+    packages,
+    \(package) nzchar(system.file(package = package)),
+    logical(1)
+  )]
+  versions <- vapply(
+    packages,
+    function(package) {
+      description <- utils::packageDescription(package)
+      paste(
+        package,
+        description$Version,
+        description$RemoteSha %||% "",
+        description$Packaged %||% description$Built %||% "",
+        sep = " "
+      )
+    },
+    character(1)
+  )
+  paste(versions, collapse = "\n")
 }
